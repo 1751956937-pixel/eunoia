@@ -272,7 +272,7 @@ class Transcriber:
     async def _transcribe_volcengine(self, wav_bytes: bytes) -> str:
         import base64
         appid = os.getenv("STT_APPID", "")
-        payload = {"app": {"appid": appid, "cluster": "volcengine_streaming_common"}, "user": {"uid": "eunoia"}, "audio": {"format": "wav", "rate": self.sample_rate, "language": "zh-CN", "bits": 16, "channel": 1}, "request": {"sequence": 1, "nbest": 1}, "addition": {"with_speaker_info": False}}
+        payload = {"app": {"appid": appid, "token": self.stt_api_key, "cluster": "volcengine_streaming_common"}, "user": {"uid": "eunoia"}, "audio": {"format": "wav", "rate": self.sample_rate, "language": "zh-CN", "bits": 16, "channel": 1}, "request": {"sequence": 1, "nbest": 1}, "addition": {"with_speaker_info": False}}
         audio_b64 = base64.b64encode(wav_bytes).decode()
         payload["audio"]["data"] = audio_b64
         async with httpx.AsyncClient(timeout=10.0) as client:
